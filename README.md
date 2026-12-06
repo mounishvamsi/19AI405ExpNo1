@@ -1,6 +1,7 @@
 <h1>ExpNo 1 :Developing AI Agent with PEAS Description</h1>
-<h3>Name: R .mounish vamsi kumar </h3>
-<h3>Register Number: 212224240096</h3>
+<h3>Name: R MOUNISH VAMSI KUMAR
+<h3>Register Number: 212224240096
+  
 
 
 <h3>AIM:</h3>
@@ -41,53 +42,53 @@
 <h3>STEP 5:</h3>
 <p>Measure the performance parameters: For each treatment performance incremented, for each movement performance decremented</p>
 
-# Step 1 & 2: Inputs and outputs handled in environment
-class HospitalEnvironment:
-    def __init__(self, rooms=3):
-        # Each room has a patient with random temperature
-        self.rooms = {f"Room{i+1}": random.randint(97, 103) for i in range(rooms)}
-        self.agent_location = "Room1"
+# Program:
+
+```
+import random
+class MedicinePrescribingAgent:
+    def __init__(self):
+        self.rooms = {
+            "Room 1": random.uniform(97.0, 102.5),
+            "Room 2": random.uniform(97.0, 102.5)
+        }
         self.performance = 0
-
-    def is_patient_sick(self):
-        return self.rooms[self.agent_location] >= 100  # fever if temp ≥ 100
-
-    def treat(self):
-        if self.is_patient_sick():
-            self.rooms[self.agent_location] = 98  # reset temperature (treated)
-            self.performance += 10
+        self.current_room = random.choice(list(self.rooms.keys()))
+    def sense(self):
+        """Sense current room and patient's temperature."""
+        temperature = self.rooms[self.current_room]
+        print(f"\nAgent is in {self.current_room}")
+        print(f"Patient Temperature: {temperature:.1f}°F")
+        return temperature
+    def prescribe_medicine(self, temperature):
+        """Treat patient if temperature is above 98.5°F."""
+        if temperature > 98.5:
+            print("Patient has fever.")
+            print("Medicine Prescribed.")
+            self.performance += 1
         else:
-            self.performance -= 1  # unnecessary treatment
-
+            print("Patient is healthy.")
+            print("No medicine required.")
     def move(self):
-        # move randomly to another room
-        self.agent_location = random.choice(list(self.rooms.keys()))
+        """Move to the other room."""
+        previous_room = self.current_room
+        self.current_room = "Room 2" if self.current_room == "Room 1" else "Room 1"
+        print(f"\nMoving from {previous_room} to {self.current_room}")
         self.performance -= 1
+    def run(self):
+        print("=== Medicine Prescribing Agent ===")
+        temperature = self.sense()
+        self.prescribe_medicine(temperature)
+        self.move()
+        temperature = self.sense()
+        self.prescribe_medicine(temperature)
+        print("\nFinal Performance:", self.performance)
+agent = MedicinePrescribingAgent()
+agent.run()
+```
 
-    def status(self):
-        return f"Location: {self.agent_location}, Rooms: {self.rooms}, Score: {self.performance}"
+# Output:
+<img width="821" height="266" alt="image" src="https://github.com/user-attachments/assets/9cb58ce5-0b74-43d0-96c2-20e833b6bfc6" />
 
-
-# Step 4: Agent
-class DoctorAgent:
-    def program(self, env):
-        if env.is_patient_sick():
-            return "TREAT"
-        else:
-            return "MOVE"
-
-# Step 5: Run simulation
-env = HospitalEnvironment(rooms=3)
-agent = DoctorAgent()
-
-print("Initial:", env.status())
-for step in range(8):
-    action = agent.program(env)
-    if action == "TREAT":
-        env.treat()
-    else:
-        env.move()
-    print(f"Step {step+1}: Action={action} -> {env.status()}")
-
-print("\nFinal Score:", env.performance)
-ouput<img width="1920" height="757" alt="EXP1AI OP" src="https://github.com/user-attachments/assets/bd94ac4f-3f93-4ab3-81e1-5d7dfa1647b9" />
+# Result:
+Thus found the PEAS description for the given AI problem and develop an AI agent.
